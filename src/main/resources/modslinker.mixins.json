@@ -6,6 +6,7 @@
   "mixins": [
     "BlockSoulSandMixin",
     "BlockStrongboxMixin",
+    "ContainerRepairMixin",
     "DamageMixin",
     "EnchantmentUntouchingMixin",
     "EntityAnimalWatcherMixin",

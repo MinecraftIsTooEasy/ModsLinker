@@ -223,10 +223,10 @@ public class LinkerEvents extends Handlers {
                         BiomeSpawnUtil.addSpawn(EntityZombieDoorDeep.class, LinkerConfigs.ZombieDoorDeepSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
                         BiomeSpawnUtil.addSpawn(EntitySpiderQueen.class, LinkerConfigs.SpiderQueenSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
                         BiomeSpawnUtil.addSpawn(EntityZombieMiner.class, LinkerConfigs.ZombieMinerSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
-                        BiomeSpawnUtil.addSpawn(EntityZombieDoorLord.class, LinkerConfigs.ZombieDoorLordSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
                         BiomeSpawnUtil.addSpawn(EntityBedrockElemental.class, LinkerConfigs.BedrockElementalSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
                         BiomeSpawnUtil.addSpawn(EntityGhast.class, LinkerConfigs.GhastSpawn.getIntegerValue(), 1, 4, EnumCreatureType.monster, biome);
                         BiomeSpawnUtil.addSpawn(EntityInfernalCreeper.class, LinkerConfigs.InfernalCreeperSpawn.getIntegerValue(), 1, 4, EnumCreatureType.monster, biome);
+                        BiomeSpawnUtil.addSpawn(EntityZombieDoorLord.class, LinkerConfigs.ZombieDoorLordSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
                     }
                     for (BiomeGenBase biome : hellBiomes) {
                         BiomeSpawnUtil.addSpawn(EntityZombiePigmanLord.class, LinkerConfigs.ZombiePigmanLordSpawn.getIntegerValue(), 1, 1, EnumCreatureType.monster, biome);
@@ -261,12 +261,12 @@ public class LinkerEvents extends Handlers {
                 }
                 return null;
             });
-	        event.register(EntityWanderingWitch.class, (world, x, y, z) -> {
-                if (((ITEWorld) world).getDayOfOverworld() > 3) {
-                    return EntityWanderingWitch.class;
-                }
-                return null;
-            });
+//	        event.register(EntityWanderingWitch.class, (world, x, y, z) -> {
+//                if (((ITEWorld) world).getDayOfOverworld() > 3) {
+//                    return EntityWanderingWitch.class;
+//                }
+//                return null;
+//            });
 	        event.register(EntityAnnihilationSkeleton.class, (world, x, y, z) -> {
                 if (((ITEWorld) world).getDayOfOverworld() > 3) {
                     return EntityAnnihilationSkeleton.class;
@@ -279,20 +279,20 @@ public class LinkerEvents extends Handlers {
                 }
                 return null;
             });
-	        event.register(EntityGhastLord.class, (world, x, y, z) -> {
-                if (((ITEWorld) world).getDayOfOverworld() > 3) {
-                    return EntityGhastLord.class;
-                }
-                return null;
-            });
+//	        event.register(EntityGhastLord.class, (world, x, y, z) -> {
+//                if (((ITEWorld) world).getDayOfOverworld() > 3) {
+//                    return EntityGhastLord.class;
+//                }
+//                return null;
+//            });
 	        event.register(EntityZombieDoorLord.class, (world, x, y, z) -> {
-                if (((ITEWorld) world).getDayOfOverworld() > 3) {
+                if (((ITEWorld) world).getDayOfOverworld() > LinkerConfigs.DoorLordDay.getIntegerValue() && world.rand.nextInt(2) == 0) {
                     return EntityZombieDoorLord.class;
                 }
                 return null;
             });
 	        event.register(EntityBedrockElemental.class, (world, x, y, z) -> {
-                if (((ITEWorld) world).getDayOfOverworld() > 3) {
+                if (((ITEWorld) world).getDayOfOverworld() > LinkerConfigs.BedrockElementalDay.getIntegerValue()) {
                     return EntityBedrockElemental.class;
                 }
                 return null;

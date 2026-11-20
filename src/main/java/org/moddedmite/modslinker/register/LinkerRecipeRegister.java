@@ -116,6 +116,15 @@ public class LinkerRecipeRegister implements Consumer<CraftingRecipeRegisterEven
 			return false;
 		});
 		
+		event.getShapeless().removeIf( recipe -> {
+			ItemStack result = recipe.result;
+			if (result == null) return false;
+			if (result.getItem() == Items.forgingNote) {
+				return true;
+			}
+			return false;
+		});
+		
 		event.getVanilla().removeIf(recipe -> {
 			ItemStack result = recipe.getRecipeOutput();
 			if (result == null) return false;
@@ -170,9 +179,6 @@ public class LinkerRecipeRegister implements Consumer<CraftingRecipeRegisterEven
 					return true;
 				}
 				if (result.getItem() == Items.tungstenIngot && hasIngredients(inputs, Items.tungstenNugget)) {
-					return true;
-				}
-				if (result.getItem() == Items.forgingNote) {
 					return true;
 				}
 				return false;
@@ -345,15 +351,15 @@ public class LinkerRecipeRegister implements Consumer<CraftingRecipeRegisterEven
 				'A', Item.helmetCopper).extendsNBT();
 		event.registerShapedRecipe(
 				new ItemStack(Item.plateIron), true,
-				"# #",
 				"#A#",
+				"###",
 				"###",
 				'#', Item.ingotIron,
 				'A', Item.plateCopper).extendsNBT();
 		event.registerShapedRecipe(
 				new ItemStack(Item.legsIron), true,
+				"###",
 				"#A#",
-				"# #",
 				"# #",
 				'#', Item.ingotIron,
 				'A', Item.legsCopper).extendsNBT();
@@ -579,6 +585,19 @@ public class LinkerRecipeRegister implements Consumer<CraftingRecipeRegisterEven
 				"VVV",
 				'V', MITEITEItemRegistryInit.VIBRANIUM_NUGGET,
 				'A', Block.furnaceNetherrackIdle);
+		
+		event.registerShapedRecipe(
+				new ItemStack(MITEITEItemRegistryInit.UNIVERSAL_ENHANCE_STONE),
+				true,
+				"gDg",
+				"bTb",
+				"BEB",
+				'g', Item.glowstone,
+				'D', Item.bottleOfDisenchanting,
+				'b', Items.frostPowder,
+				'T', Item.ghastTear,
+				'B', Item.book,
+				'E', Item.enderPearl);
 
 		for (Item item : Item.itemsList) {
 			if (item instanceof ItemEnhanceGem enhanceGem) {

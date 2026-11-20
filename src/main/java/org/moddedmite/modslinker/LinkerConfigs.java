@@ -43,14 +43,17 @@ public class LinkerConfigs extends SimpleConfigs {
 	public static final ConfigInteger ZombieDoorDeepSpawn = new ConfigInteger("深层僵尸盗贼刷新率", 1, 1, 100);
 	public static final ConfigInteger SpiderQueenSpawn = new ConfigInteger("蛛后刷新率", 6, 1, 100);
 	public static final ConfigInteger ZombieMinerSpawn = new ConfigInteger("僵尸矿工刷新率", 6, 1, 100);
-	public static final ConfigInteger ZombieDoorLordSpawn = new ConfigInteger("僵尸盗贼领主刷新率", 1, 1, 100);
 	public static final ConfigInteger BedrockElementalSpawn = new ConfigInteger("基岩元素刷新率", 1, 1, 100);
+	public static final ConfigInteger ZombieDoorLordSpawn = new ConfigInteger("僵尸盗贼领主刷新率", 1, 1, 100);
 
 	public static final ConfigInteger SpiderKingSpawn = new ConfigInteger("国王蜘蛛刷新率", 2, 1, 100);
 	public static final ConfigInteger RetinueZombieSpawn = new ConfigInteger("僵尸扈从刷新率", 10, 1, 100);
 	public static final ConfigInteger WitherBoneLordSpawn = new ConfigInteger("凋零骷髅领主刷新率", 1, 1, 100);
 	public static final ConfigInteger PigmanLordSpawn = new ConfigInteger("猪人领主刷新率", 1, 1, 100);
 	public static final ConfigInteger SpiritSpawn = new ConfigInteger("阴魂刷新率", 5, 1, 100);
+
+	public static final ConfigInteger DoorLordDay = new ConfigInteger("僵尸盗贼领主刷新天数限制", 64, 1, Short.MAX_VALUE);
+	public static final ConfigInteger BedrockElementalDay = new ConfigInteger("基岩元素刷新天数限制", 64, 1, Short.MAX_VALUE);
 	
 	public static final ConfigInteger OverworldNickelFrequency = new ConfigInteger("主世界镍矿刷新率", 15, 0, 100);
 	public static final ConfigInteger UnderworldNickelFrequency = new ConfigInteger("地下世界镍矿刷新率", 25, 0, 100);
@@ -80,8 +83,9 @@ public class LinkerConfigs extends SimpleConfigs {
 				EndermanSpawn, AncientBoneLordSpawn, InfernalCreeperSpawn, GhastSpawn,
 				ZombieLordSpawn, ZombiePigmanLordSpawn, WanderingWitchSpawn, AnnihilationSkeletonSpawn,
 				ExchangerSpawn, ZombieDoorSpawn, MirrorSkeletonSpawn,
-				ZombieDoorDeepSpawn, SpiderQueenSpawn, ZombieMinerSpawn, ZombieDoorLordSpawn, BedrockElementalSpawn,
+				ZombieDoorDeepSpawn, SpiderQueenSpawn, ZombieMinerSpawn, BedrockElementalSpawn, ZombieDoorLordSpawn,
 				SpiderKingSpawn, RetinueZombieSpawn, WitherBoneLordSpawn, PigmanLordSpawn, SpiritSpawn,
+				DoorLordDay, BedrockElementalDay,
 				OverworldNickelFrequency, UnderworldNickelFrequency, UnderworldTungstenFrequency,
 				FishVoucherFrequency, mobSpawningOffset, MobArmorPiercingChance,
 				CustomNuggetRecipes);
@@ -90,9 +94,6 @@ public class LinkerConfigs extends SimpleConfigs {
 		values.addAll(general);
 
 		Instance = new LinkerConfigs(ModsLinker.MOD_ID, null, values);
-		
-		Difficulty.ultimateDifficulty = Difficulty.calculateUltimateDifficulty();
-		
 		
 		configTabs.add(new ConfigTab("general", general));
 	}

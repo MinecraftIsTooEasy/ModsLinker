@@ -7,7 +7,7 @@ modifier.tool.slaughter.name=屠戮
 modifier.tool.disintegration.name=瓦解
 
 enchantment.shatter=破解
-enchantment.phase_counter=相位反制
+enchantment.phase_counter=命中
 enchantment.restore=还原
 enchantment.dispel=驱散
 enchantment.swift_sneak=迅捷潜行

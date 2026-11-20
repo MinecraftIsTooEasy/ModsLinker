@@ -41,7 +41,7 @@ public class LinkerModifierEvents implements ICombatListener, ITickListener {
             if (cuirass != null) {
                 int level = LinkerModifierTypes.STONE_SKIN.getModifierLevel(cuirass.getTagCompound());
                 if (level > 0 && isStoneSkinReady(player)) {
-                    player.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 200, level - 1));
+                    player.addPotionEffect(new PotionEffect(Potion.field_76444_x.id, 1200, level - 1));
                     setStoneSkinCooldown(player);
                 }
             }
