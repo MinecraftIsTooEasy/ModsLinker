@@ -52,6 +52,9 @@ public class LinkerConfigs extends SimpleConfigs {
 	public static final ConfigInteger PigmanLordSpawn = new ConfigInteger("猪人领主刷新率", 1, 1, 100);
 	public static final ConfigInteger SpiritSpawn = new ConfigInteger("阴魂刷新率", 5, 1, 100);
 
+	public static final ConfigInteger SkeletonRideSpiderChance = new ConfigInteger("地下世界骷髅骑乘蜘蛛概率(%)", 25, 0, 100);
+	public static final ConfigInteger SpiderRideSpiderChance = new ConfigInteger("地下世界蜘蛛骑乘蜘蛛概率(%)", 15, 0, 20);
+
 	public static final ConfigInteger DoorLordDay = new ConfigInteger("僵尸盗贼领主刷新天数限制", 64, 1, Short.MAX_VALUE);
 	public static final ConfigInteger BedrockElementalDay = new ConfigInteger("基岩元素刷新天数限制", 64, 1, Short.MAX_VALUE);
 	
@@ -67,6 +70,9 @@ public class LinkerConfigs extends SimpleConfigs {
 	public static final ConfigDouble MobArmorPiercingChance = new ConfigDouble("低攻怪物无视护甲真伤概率", 0.1D, 0.0D, 1.0D);
 
 	public static final ConfigBoolean CustomNuggetRecipes = new ConfigBoolean("更难的金属锭合成配方", false);
+
+	public static final ConfigBoolean MobEquipmentBuff = new ConfigBoolean("怪物装备强化", true);
+	public static final ConfigDouble MobHeldWeaponChance = new ConfigDouble("怪物手持武器额外概率", 0.5D, 0.0D, 1.0D, false, "");
 
 	public static final List<ConfigBase<?>> general;
 	public static final List<ConfigBase<?>> values;
@@ -85,10 +91,11 @@ public class LinkerConfigs extends SimpleConfigs {
 				ExchangerSpawn, ZombieDoorSpawn, MirrorSkeletonSpawn,
 				ZombieDoorDeepSpawn, SpiderQueenSpawn, ZombieMinerSpawn, BedrockElementalSpawn, ZombieDoorLordSpawn,
 				SpiderKingSpawn, RetinueZombieSpawn, WitherBoneLordSpawn, PigmanLordSpawn, SpiritSpawn,
+				SkeletonRideSpiderChance, SpiderRideSpiderChance,
 				DoorLordDay, BedrockElementalDay,
 				OverworldNickelFrequency, UnderworldNickelFrequency, UnderworldTungstenFrequency,
 				FishVoucherFrequency, mobSpawningOffset, MobArmorPiercingChance,
-				CustomNuggetRecipes);
+				CustomNuggetRecipes, MobEquipmentBuff, MobHeldWeaponChance);
 
 		values = new ArrayList<>();
 		values.addAll(general);

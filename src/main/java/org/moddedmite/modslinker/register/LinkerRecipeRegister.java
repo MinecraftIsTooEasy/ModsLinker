@@ -609,6 +609,14 @@ public class LinkerRecipeRegister implements Consumer<CraftingRecipeRegisterEven
 							new ItemStack(enhanceGem, 1, i));
 			}
 		}
+
+		event.registerShapedRecipe(
+				new ItemStack(Items.goldenAppleLegend), true,
+				"GGG",
+				"GAG",
+				"GGG",
+				'G', Item.ingotGold,
+				'A', Item.appleRed);
 	}
 
 	private static boolean hasIngredients(Object[] inputs, Item ing) {

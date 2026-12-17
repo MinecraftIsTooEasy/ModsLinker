@@ -15,6 +15,7 @@ import net.moddedmite.mitemod.bex.register.BEXToolModifierTypes;
 import net.oilcake.mitelros.mixin.interfaces.ITFFoodStats;
 import net.xiaoyu233.fml.util.ReflectHelper;
 import net.xiaoyu233.mitemod.miteite.item.enchantment.MITEITEEnchantmentRegistryInit;
+import org.moddedmite.modslinker.api.ILinkerRevive;
 import org.moddedmite.modslinker.register.LinkerModifierTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -32,6 +33,15 @@ public abstract class EntityLivingMixin extends EntityLivingBase {
 	@Shadow public abstract ItemStack getHeldItemStack();
 	@Shadow public abstract float getReach();
 	@Shadow public abstract boolean hasLineOfStrike(Entity target);
+	@Shadow private EntityLivingBase attackTarget;
+
+	@Inject(method = "setAttackTarget", at = @At("HEAD"), cancellable = true)
+	private void avoidRevivePendingTarget(EntityLivingBase target, CallbackInfo ci) {
+		if (target instanceof EntityPlayer player && player instanceof ILinkerRevive revive && revive.isRevivePending()) {
+			this.attackTarget = null;
+			ci.cancel();
+		}
+	}
 	
 	@Inject(method = "hasLineOfStrikeAndTargetIsWithinStrikingDistance", at = @At("RETURN"), cancellable = true)
 	private void extendMobAttackReach(EntityLivingBase target, CallbackInfoReturnable<Boolean> cir) {

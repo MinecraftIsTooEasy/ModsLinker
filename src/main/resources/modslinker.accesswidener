@@ -2,3 +2,6 @@ accessWidener v2 named
 
 accessible method net/minecraft/EntityVillager adjustProbability (F)F
 accessible field net/minecraft/WeightedRandomChestContent theItemId Lnet/minecraft/ItemStack;
+accessible field net/minecraft/ContainerEnchantment posX I
+accessible field net/minecraft/ContainerEnchantment posY I
+accessible field net/minecraft/ContainerEnchantment posZ I

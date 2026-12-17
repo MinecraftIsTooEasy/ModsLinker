@@ -38,9 +38,17 @@ public class LinkerTrade implements Consumer<TradingRegisterEvent> {
 					if (rand.nextFloat() < villager.adjustProbability(0.5F))
 						recipeList.add(new MerchantRecipe(new ItemStack(EXItemsRegistryInit.fancyRed, 16), new ItemStack(EXItemsRegistryInit.voucherFishing, 1), new ItemStack(EXItemsRegistryInit.voucherVillager.itemID, 1)));
 				})
+//				.addEntry((recipeList, villager, rand) -> {
+//					if (rand.nextFloat() < villager.adjustProbability(0.5F))
+//						recipeList.add(new MerchantRecipe(new ItemStack(BEXItems.voucherZombieBoss, 2), new ItemStack(EXItemsRegistryInit.fancyRed, 16), new ItemStack(BEXItems.voucherSkeletonBoss, 1)));
+//				})
 				.addEntry((recipeList, villager, rand) -> {
 					if (rand.nextFloat() < villager.adjustProbability(0.5F))
-						recipeList.add(new MerchantRecipe(new ItemStack(BEXItems.voucherZombieBoss, 2), new ItemStack(EXItemsRegistryInit.fancyRed, 16), new ItemStack(BEXItems.voucherSkeletonBoss, 1)));
+						recipeList.add(new MerchantRecipe(new ItemStack(Item.skull, 10, 0), new ItemStack(BEXItems.voucherSkeletonBoss, 1), new ItemStack(EXItemsRegistryInit.voucherAnnihilationSkeleton, 1)));
+				})
+				.addEntry((recipeList, villager, rand) -> {
+					if (rand.nextFloat() < villager.adjustProbability(0.5F))
+						recipeList.add(new MerchantRecipe(new ItemStack(Item.skull, 10, 2), new ItemStack(BEXItems.voucherZombieBoss, 1), new ItemStack(EXItemsRegistryInit.voucherPigman, 1)));
 				});
 	}
 }

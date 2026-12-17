@@ -5,8 +5,13 @@ import cn.wensc.mitemod.extreme.entity.EntityMirrorSkeleton;
 import cn.wensc.mitemod.extreme.entity.EntityZombieDoor;
 import cn.wensc.mitemod.extreme.register.EXItemsRegistryInit;
 import moddedmite.rustedironcore.api.event.events.SpawnConditionRegisterEvent;
+import moddedmite.rustedironcore.api.event.handler.SmeltingHandler;
 import moddedmite.rustedironcore.api.event.handler.SpawnConditionHandler;
+import net.minecraft.Block;
+import net.minecraft.Entity;
 import net.minecraft.EntityGhast;
+import net.minecraft.FurnaceRecipes;
+import net.minecraft.Item;
 import net.minecraft.ItemStack;
 import net.moddedmite.mitemod.bex.entity.EntityZombieDoorWood;
 import net.oilcake.mitelros.config.ITFConfig;
@@ -41,6 +46,7 @@ import net.moddedmite.mitemod.bex.entity.EntityZombieDoorDeep;
 import net.moddedmite.mitemod.bex.entity.EntityZombieDoorLord;
 import net.moddedmite.mitemod.bex.entity.EntityZombieMiner;
 import net.moddedmite.mitemod.bex.register.BEXItems;
+import net.oilcake.mitelros.entity.boss.EntityLich;
 import net.oilcake.mitelros.entity.mob.EntityPigmanLord;
 import net.oilcake.mitelros.entity.mob.EntityRetinueZombie;
 import net.oilcake.mitelros.entity.mob.EntitySpiderKing;
@@ -52,9 +58,12 @@ import net.xiaoyu233.mitemod.miteite.entity.EntityAnnihilationSkeleton;
 import net.xiaoyu233.mitemod.miteite.entity.EntityWanderingWitch;
 import net.xiaoyu233.mitemod.miteite.entity.EntityZombiePigmanLord;
 import org.moddedmite.modslinker.render.RenderZombieDoor;
+import org.moddedmite.modslinker.util.MobRidingHelper;
+import org.moddedmite.modslinker.util.PursuitManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class LinkerEvents extends Handlers {
@@ -76,13 +85,33 @@ public class LinkerEvents extends Handlers {
 
         Handlers.Tick.register(modifierEvents);
 
+        Handlers.Tick.register(PursuitManager.INSTANCE);
+
         Handlers.Trading.register(new LinkerTrade());
 
         Handlers.Crafting.registerPost(new LinkerRecipeRegister());
 
         Handlers.Smelting.register(event -> {
-	        event.register(new ItemStack(Blocks.blockNickel).getItem(), new ItemStack(EXItemsRegistryInit.itemGemShard, 1, 0), 3);
-	        event.register(new ItemStack(Blocks.blockTungsten).getItem(), new ItemStack(EXItemsRegistryInit.itemGemShard, 1, 2), 4);
+	        event.register(Item.getItem(Blocks.blockTungsten), new ItemStack(EXItemsRegistryInit.itemGemShard, 1, 2), 4);
+
+	        Item goldBlock = Item.getItem(Block.blockGold);
+	        Item ironBlock = Item.getItem(Block.blockIron);
+	        Item nickelBlock = Item.getItem(Blocks.blockNickel);
+	        Map smeltingList = FurnaceRecipes.smelting().getSmeltingList();
+	        smeltingList.put(goldBlock.itemID, new ItemStack(EXItemsRegistryInit.itemGemShard, 1, 0));
+	        smeltingList.put(ironBlock.itemID, new ItemStack(EXItemsRegistryInit.itemEnhanceGemBox, 2));
+	        smeltingList.put(nickelBlock.itemID, new ItemStack(EXItemsRegistryInit.itemEnhanceGemBox, 2));
+	        event.registerSpecial((stack, heatLevel) -> {
+		        if (stack == null) return null;
+		        Item item = stack.getItem();
+		        if (item == goldBlock) {
+			        return SmeltingHandler.result(1, new ItemStack(EXItemsRegistryInit.itemGemShard, 1, 0));
+		        }
+		        if (item == ironBlock || item == nickelBlock) {
+			        return SmeltingHandler.result(1, new ItemStack(EXItemsRegistryInit.itemEnhanceGemBox, 2));
+		        }
+		        return null;
+	        });
         });
         
         Handlers.EntityEvent.register(new IEntityEventListener() {
@@ -102,9 +131,17 @@ public class LinkerEvents extends Handlers {
                 if (entity instanceof EntityPigmanLord) {
                     entity.dropItem(EXItemsRegistryInit.voucherPigman);
                 }
+                if (entity instanceof EntityLich && entity.getRNG().nextFloat() < 0.5F) {
+                    entity.dropItem(EXItemsRegistryInit.voucherCore);
+                }
 //                if (entity instanceof EntitySpirit) {
 //                    entity.dropItem(EXItemsRegistryInit.voucherWitch);
 //                }
+            }
+
+            @Override
+            public void onSpawn(Entity entity) {
+                MobRidingHelper.onSpawn(entity);
             }
         });
         

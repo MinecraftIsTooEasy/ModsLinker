@@ -58,6 +58,7 @@ dependencies {
     implementation "org.moddedmite:extreme:0.1.6.13"
     implementation "org.moddedmite:MITE-ITE:2.0.30"
     implementation "org.moddedmite:mite-itf-reborn:17.3.0"
+    implementation "org.moddedmite:enchantdivine:1.0.3"
     localRuntime "org.moddedmite:waila:2.0.8"
     localRuntime "org.moddedmite:omc:3.0.1"
 
